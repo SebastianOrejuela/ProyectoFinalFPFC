@@ -6,9 +6,9 @@ import org.scalameter._
 package object Benchmark {
   def tiempoDe[T](body: => T) = {
     val timeA1 = config(
-      KeyValue(Key.exec.minWarmupRuns -> 20),
-      KeyValue(Key.exec.maxWarmupRuns -> 60),
-      KeyValue(Key.verbose -> false)
+      Key.exec.minWarmupRuns -> 20,
+      Key.exec.maxWarmupRuns -> 60,
+      Key.verbose -> false
     ) withWarmer(new Warmer.Default) measure (body)
     timeA1
   }
@@ -117,19 +117,12 @@ package object Benchmark {
     // un nombre,name, para el archivo html de salida,
     // y dibuja en un archivo la evolución en el rtiempo de la polarización
     // de los agentes iniciando en cada una de las opiniones iniciales
-    val ejet = 1 to tiempoSim
     val evolPols = for {
       i <- 0 until sb.length
     } yield {for {
       b <- simulate(fu,swg,sb(i),tiempoSim)
     } yield pol(b,dist)
     }
-    val plotSim = for {
-      i <- 0 until sb.length
-    } yield Scatter(ejet, evolPols(i)).withName(name ++ "-" ++ i.toString)
-
-    val laySimSeq = Layout().withTitle(name)
-    plotSim.plot("simulEvol.html", laySimSeq)
     evolPols
   }
 }
