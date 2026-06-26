@@ -17,7 +17,4 @@ Como compilar:
 1. Abrir una terminal en la carpeta del proyecto.
 2. Ejecutar: sbt compile
 
-Pruebas recomendadas para Persona 3:
-- Abrir src/test/scala/PruebasPersona3.sc en IntelliJ o Metals.
-- Revisar showWeightedGraph(i1(10)), showWeightedGraph(i2(10)).
-- Revisar confBiasUpdate(sbu10, i1(10)) y confBiasUpdate(sbm10, i1(10)).
+
